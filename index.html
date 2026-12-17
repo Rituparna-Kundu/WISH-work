@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Miftahul — Vintage Birthday Keepsake</title>
+  <meta name="description" content="A little vintage corner of the internet, just for Miftahul. Wish by Rituparna." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Reusable Pinterest-style vintage SVG icon templates -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <!-- Coquette satin ribbon bow -->
+      <g id="icon-bow">
+        <path d="M24 23 C17 14, 7 15, 8 24 C9 30, 17 29, 24 25 Z" fill="#e8b4b8" stroke="#6c3d43" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M24 23 C31 14, 41 15, 40 24 C39 30, 31 29, 24 25 Z" fill="#e8b4b8" stroke="#6c3d43" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M22 25 C17 31, 13 36, 11 41 L16 38 L18 42 C20 36, 22 30, 23 26 Z" fill="#d99a9f" stroke="#6c3d43" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M26 25 C31 31, 35 36, 37 41 L32 38 L30 42 C28 36, 26 30, 25 26 Z" fill="#d99a9f" stroke="#6c3d43" stroke-width="1.5" stroke-linejoin="round" />
+        <ellipse cx="24" cy="24" rx="4" ry="3.4" fill="#c97d85" stroke="#6c3d43" stroke-width="1.6" />
+        <path d="M12 20 C15 18, 18 19, 20 21" fill="none" stroke="#fff4ee" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M36 20 C33 18, 30 19, 28 21" fill="none" stroke="#fff4ee" stroke-width="1.2" stroke-linecap="round" />
+      </g>
+
+      <!-- Vintage pressed tulip -->
+      <g id="icon-tulip">
+        <path d="M24 25 L24 41" stroke="#6f7d5c" stroke-width="2" stroke-linecap="round" />
+        <path d="M24 37 C17 35, 14 29, 16 25 C19 28, 22 32, 24 37 Z" fill="#92a07c" stroke="#535e43" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M24 38 C30 36, 33 31, 31 27 C28 30, 26 34, 24 38 Z" fill="#92a07c" stroke="#535e43" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M16 14 C15 21, 18 26, 24 26 C30 26, 33 21, 32 14 C29 17, 27 18, 24 11 C21 18, 19 17, 16 14 Z" fill="#df9aa1" stroke="#6c3d43" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M24 11 C22 17, 22 22, 24 26 C26 22, 26 17, 24 11 Z" fill="#ecc2c6" stroke="#6c3d43" stroke-width="1.3" stroke-linejoin="round" />
+      </g>
+
+      <!-- Vintage bakery cake slice -->
+      <g id="icon-cake-slice">
+        <ellipse cx="24" cy="36" rx="16" ry="4.5" fill="#f2e6d3" stroke="#7d6149" stroke-width="1.4" />
+        <path d="M13 33 L35 33 L35 22 L13 27 Z" fill="#f4d8b8" stroke="#6c3d43" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M13 27 L35 22 L28 16 L13 23 Z" fill="#fff7ec" stroke="#6c3d43" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M13 29.5 L35 25" stroke="#c97d85" stroke-width="2" stroke-linecap="round" />
+        <path d="M16 25 C17 28, 19 28, 20 25.5 C21.5 28.5, 24 28, 25 24.5 C27 27, 29.5 26.5, 31 23" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linecap="round" />
+        <circle cx="25.5" cy="17.5" r="3.2" fill="#c95d67" stroke="#6c3d43" stroke-width="1.3" />
+        <path d="M25.5 14.3 C26 12, 27.5 11, 29 11.2" fill="none" stroke="#535e43" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+
+      <!-- Celestial vintage sparkle star -->
+      <g id="icon-star">
+        <path d="M24 8 L27 20 L39 23 L27 26 L24 38 L21 26 L9 23 L21 20 Z" fill="#ebd095" stroke="#8b6633" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M35 11 L36.3 14.7 L40 16 L36.3 17.3 L35 21 L33.7 17.3 L30 16 L33.7 14.7 Z" fill="#f5dfb0" stroke="#8b6633" stroke-width="1.2" stroke-linejoin="round" />
+        <circle cx="13" cy="14" r="1.6" fill="#8b6633" />
+        <circle cx="34" cy="34" r="1.4" fill="#8b6633" />
+      </g>
+
+      <!-- Wax-seal / heirloom heart -->
+      <g id="icon-heart">
+        <path d="M24 37 C24 37, 10 28, 10 18.5 C10 13.5, 14 10.5, 18.2 10.5 C21 10.5, 23 12, 24 14 C25 12, 27 10.5, 29.8 10.5 C34 10.5, 38 13.5, 38 18.5 C38 28, 24 37, 24 37 Z" fill="#d98991" stroke="#6c3d43" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M14.8 16.5 C15.2 14.5, 16.8 13.5, 18.5 13.8" fill="none" stroke="#fff3ee" stroke-width="1.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Crescent moon & stars -->
+      <g id="icon-moon">
+        <path d="M29 11 C21.5 11.5, 16 17.8, 16.5 25.5 C17 33, 23.2 38.2, 30.8 37.5 C25.2 36, 22.2 30.5, 22.8 24.5 C23.4 18.8, 26.5 14, 29 11 Z" fill="#ebd095" stroke="#8b6633" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M33 15 L34 18 L37 19 L34 20 L33 23 L32 20 L29 19 L32 18 Z" fill="#f7e7bf" stroke="#8b6633" stroke-width="1.1" stroke-linejoin="round" />
+        <circle cx="35" cy="28" r="1.4" fill="#8b6633" />
+      </g>
+
+      <!-- Vintage birthday candle cake -->
+      <g id="icon-birthday-cake">
+        <path d="M24 9 C22.5 11.5, 22.5 13.5, 24 14.5 C25.5 13.5, 25.5 11.5, 24 9 Z" fill="#f5c66c" stroke="#8b6633" stroke-width="1.2" />
+        <rect x="22.3" y="15" width="3.4" height="6" rx="1" fill="#f7e4e4" stroke="#6c3d43" stroke-width="1.3" />
+        <rect x="13" y="21" width="22" height="15" rx="3" fill="#f4d8b8" stroke="#6c3d43" stroke-width="1.5" />
+        <path d="M13 24 C15.5 27, 18.5 27, 20.5 24 C22.5 27, 25.5 27, 27.5 24 C29.5 27, 32.5 27, 35 24 L35 21.5 C35 21.2, 34.8 21, 34.5 21 L13.5 21 C13.2 21, 13 21.2, 13 21.5 Z" fill="#fffaf2" stroke="#6c3d43" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M11 36 L37 36" stroke="#7d6149" stroke-width="2" stroke-linecap="round" />
+      </g>
+
+      <!-- Cute vintage kitty -->
+      <g id="icon-cat">
+        <path d="M13 18 L15 10 L21 15 C23 14.4, 25 14.4, 27 15 L33 10 L35 18 C37.5 21, 38 26, 35.5 30.5 C33 34.5, 28.5 36.5, 24 36.5 C19.5 36.5, 15 34.5, 12.5 30.5 C10 26, 10.5 21, 13 18 Z" fill="#fbf2e3" stroke="#6c3d43" stroke-width="1.6" stroke-linejoin="round" />
+        <path d="M15.8 14.5 L19 16.8 L15 18.2 Z" fill="#e8b4b8" />
+        <path d="M32.2 14.5 L29 16.8 L33 18.2 Z" fill="#e8b4b8" />
+        <circle cx="19.5" cy="24.5" r="1.4" fill="#4f2f34" />
+        <circle cx="28.5" cy="24.5" r="1.4" fill="#4f2f34" />
+        <path d="M22.8 27.2 L25.2 27.2 L24 28.6 Z" fill="#c97d85" />
+        <path d="M21 29.8 C22.5 31.2, 23.5 30.6, 24 29.2 C24.5 30.6, 25.5 31.2, 27 29.8" fill="none" stroke="#6c3d43" stroke-width="1.3" stroke-linecap="round" />
+        <path d="M9 26 L14 26.8 M9 29 L14 28.8 M39 26 L34 26.8 M39 29 L34 28.8" stroke="#6c3d43" stroke-width="1.1" stroke-linecap="round" />
+      </g>
+    </defs>
+  </svg>
+
+  <main class="page-shell">
+    <!-- Hero Section -->
+    <header class="hero card-reveal">
+      <div class="vintage-crest" aria-hidden="true">
+        <svg class="icon-svg icon-svg--crest" viewBox="0 0 48 48"><use href="#icon-bow" /></svg>
+      </div>
+      <p class="issue-tag">No. 17 · Birthday Edition</p>
+      <h1 class="hero-title">For Miftahul</h1>
+      <p class="hero-subtitle">A little corner of the internet, just for you.</p>
+      <button type="button" class="sparkle-btn" id="celebrate-btn">
+        <svg class="icon-svg icon-svg--sm" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star" /></svg>
+        <span>Tap for vintage sparkles</span>
+      </button>
+    </header>
+
+    <!-- Video Reel Section -->
+    <section class="reel-section card-reveal" aria-label="Birthday photo reel">
+      <div class="reel-frame">
+        <div class="reel-frame__header">
+          <span class="reel-dot"></span>
+          <span class="reel-label">Miftahul's Keepsake Reel</span>
+          <svg class="icon-svg icon-svg--xs reel-heart" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-heart" /></svg>
+        </div>
+        <div class="video-wrapper">
+          <video
+            id="birthday-reel"
+            src="miftahul-reel.mp4"
+            controls
+            playsinline
+            preload="metadata"
+          >
+            Your browser does not support inline video playback.
+          </video>
+        </div>
+        <p class="reel-fallback">
+          <a href="miftahul-reel.mp4" target="_blank" rel="noopener">
+            <span class="play-triangle" aria-hidden="true">▶</span> Can't see the reel? Tap here to play it
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-stars">✦ ✦ ✦</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- Birthday Letter & Clock Wishes -->
+    <article class="letter-card card-reveal">
+      <div class="letter-top-ornament" aria-hidden="true">
+        <svg class="icon-svg icon-svg--md" viewBox="0 0 48 48"><use href="#icon-birthday-cake" /></svg>
+      </div>
+      <h2 class="letter-heading">Happy Birthday, Miftahul!</h2>
+
+      <div class="letter-intro">
+        <p class="salutation">Hi Miftahul,</p>
+        <p>
+          I made this just for you, because you deserve something as bright and sweet as your smile.
+        </p>
+        <p>
+          Every photo in that reel is of you, and you're still my favorite part of every picture.
+          Even the cat wanted to be part of the celebration, so you know it's a big deal.
+          <button type="button" class="cat-trigger" id="cat-btn" title="Say hello to the birthday cat" aria-label="Say hello to the birthday cat">
+            <svg class="icon-svg icon-svg--cat" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-cat" /></svg>
+          </button>
+        </p>
+        <p class="cat-note" id="cat-note" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Interactive Clock-Button Wishes -->
+      <section class="wishes-clock-section" aria-label="Birthday wishes clock">
+        <div class="wishes-header">
+          <p class="wishes-lead">So here's what I wish for you:</p>
+          <p class="wishes-hint">Click any hour on the wish clock to open that moment.</p>
+        </div>
+
+        <div class="clock-experience">
+          <div class="clock-stage" role="group" aria-label="Interactive birthday wish clock">
+            <!-- Antique clock dial -->
+            <div class="clock-dial" aria-hidden="true">
+              <div class="clock-dial__inner">
+                <span class="roman roman--12">XII</span>
+                <span class="roman roman--3">III</span>
+                <span class="roman roman--6">VI</span>
+                <span class="roman roman--9">IX</span>
+
+                <div class="clock-hand clock-hand--hour" id="clock-hour-hand"></div>
+                <div class="clock-hand clock-hand--minute" id="clock-minute-hand"></div>
+                <div class="clock-pivot"></div>
+              </div>
+            </div>
+
+            <!-- 5 Clock-time buttons placed at 9, 1, 4, 7, 11 -->
+            <button
+              type="button"
+              class="clock-btn clock-btn--pos-9"
+              data-wish-index="0"
+              aria-pressed="false"
+              aria-label="Open 9:00 AM wish"
+            >
+              <svg class="icon-svg icon-svg--btn" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-tulip" /></svg>
+              <span class="clock-btn__time">9:00</span>
+            </button>
+
+            <button
+              type="button"
+              class="clock-btn clock-btn--pos-1"
+              data-wish-index="1"
+              aria-pressed="false"
+              aria-label="Open 1:00 PM wish"
+            >
+              <svg class="icon-svg icon-svg--btn" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-cake-slice" /></svg>
+              <span class="clock-btn__time">1:00</span>
+            </button>
+
+            <button
+              type="button"
+              class="clock-btn clock-btn--pos-4"
+              data-wish-index="2"
+              aria-pressed="false"
+              aria-label="Open 4:00 PM wish"
+            >
+              <svg class="icon-svg icon-svg--btn" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star" /></svg>
+              <span class="clock-btn__time">4:00</span>
+            </button>
+
+            <button
+              type="button"
+              class="clock-btn clock-btn--pos-7"
+              data-wish-index="3"
+              aria-pressed="false"
+              aria-label="Open 7:00 PM wish"
+            >
+              <svg class="icon-svg icon-svg--btn" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-heart" /></svg>
+              <span class="clock-btn__time">7:00</span>
+            </button>
+
+            <button
+              type="button"
+              class="clock-btn clock-btn--pos-11"
+              data-wish-index="4"
+              aria-pressed="false"
+              aria-label="Open 11:00 PM wish"
+            >
+              <svg class="icon-svg icon-svg--btn" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-moon" /></svg>
+              <span class="clock-btn__time">11:00</span>
+            </button>
+          </div>
+
+          <!-- Revealed Wish Keepsake Card -->
+          <div class="wish-reveal-panel" id="wish-reveal-panel" aria-live="polite">
+            <div class="wish-reveal-meta">
+              <span class="wish-time-pill" id="wish-time-pill">Select a clock time</span>
+              <span class="wish-counter" id="wish-counter">0 of 5 opened</span>
+            </div>
+
+            <div class="wish-reveal-body" id="wish-reveal-body">
+              <div class="wish-reveal-icon" id="wish-reveal-icon" aria-hidden="true">
+                <svg class="icon-svg icon-svg--lg" viewBox="0 0 48 48"><use id="wish-reveal-use" href="#icon-bow" /></svg>
+              </div>
+              <div class="wish-reveal-copy">
+                <h3 class="wish-reveal-title" id="wish-reveal-title">A day full of little wishes</h3>
+                <p class="wish-reveal-text" id="wish-reveal-text">
+                  Tap 9:00, 1:00, 4:00, 7:00, or 11:00 on the vintage clock to turn the hands and read each wish.
+                </p>
+              </div>
+            </div>
+
+            <div class="wish-panel-actions">
+              <button type="button" class="mini-vintage-btn" id="next-wish-btn">Open next clock time →</button>
+              <button type="button" class="mini-vintage-link" id="toggle-all-wishes-btn" aria-expanded="false">
+                View all 5 wishes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable complete list for easy reading -->
+        <ul class="all-wishes-list" id="all-wishes-list" hidden>
+          <li class="wish-item">
+            <svg class="icon-svg icon-svg--list" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-tulip" /></svg>
+            <div>
+              <span class="wish-item__time">9:00 AM</span>
+              <p>A day that feels as soft and happy as your laugh.</p>
+            </div>
+          </li>
+          <li class="wish-item">
+            <svg class="icon-svg icon-svg--list" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-cake-slice" /></svg>
+            <div>
+              <span class="wish-item__time">1:00 PM</span>
+              <p>Cake that's extra sweet, and a slice that nobody steals (except maybe that cat).</p>
+            </div>
+          </li>
+          <li class="wish-item">
+            <svg class="icon-svg icon-svg--list" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star" /></svg>
+            <div>
+              <span class="wish-item__time">4:00 PM</span>
+              <p>Everything you've been hoping for, getting a little closer every day.</p>
+            </div>
+          </li>
+          <li class="wish-item">
+            <svg class="icon-svg icon-svg--list" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-heart" /></svg>
+            <div>
+              <span class="wish-item__time">7:00 PM</span>
+              <p>Someone who notices the little things about you, the way I always do.</p>
+            </div>
+          </li>
+          <li class="wish-item">
+            <svg class="icon-svg icon-svg--list" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-moon" /></svg>
+            <div>
+              <span class="wish-item__time">11:00 PM</span>
+              <p>Sleep that's peaceful, and dreams that are sweet.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <div class="letter-closing">
+        <p class="special-wish">
+          And one wish that's just for me: that I get to keep making you smile like this for a long, long time.
+        </p>
+        <p>
+          Happy birthday, Miftahul. You are my favorite person to celebrate, and I'm so grateful to have you.
+        </p>
+        <p class="sign-off">
+          <span>With all my love,</span>
+          <svg class="icon-svg icon-svg--inline" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-heart" /></svg>
+        </p>
+      </div>
+
+      <footer class="letter-footer">
+        <span class="wax-seal" aria-hidden="true">R</span>
+        <span class="signature">wish by Rituparna</span>
+      </footer>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
